@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Sumate a mi brigada! · Brigada Píxel Multijugador</title>
+<meta name="description" content="Te invitaron a jugar Brigada Píxel en Multijugador: cada uno en su celular, en la misma sala. Gratis en Google Play.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e1322">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vinkko">
+<meta property="og:title" content="¡Sumate a mi brigada! Jugamos juntos a Brigada Píxel">
+<meta property="og:description" content="Tocá para entrar a mi sala de Multijugador. Si no tenés el juego, es gratis en Google Play.">
+<meta property="og:image" content="https://vinkko.com.ar/img/bp/01-portada.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon-32.png">
+<style>
+  :root { --fondo:#0e1322; --sup:#141b33; --borde:#26305a; --texto:#eef1ff; --suave:#b7bfe3; --amarillo:#ffd23f; --verde:#3ee6c1; --celeste:#8cd8ff; --rosa:#ff4f8b; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--fondo); color:var(--texto); font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
+  main { max-width:460px; width:100%; text-align:center; }
+  .marca { font-size:.85rem; color:var(--suave); margin-bottom:18px; }
+  .marca b { color:var(--amarillo); }
+  h1 { font-size:2rem; line-height:1.1; color:var(--amarillo); margin-bottom:10px; }
+  p { color:var(--suave); margin-bottom:18px; }
+  .codigo { display:inline-block; font:700 2.1rem/1 ui-monospace,Consolas,monospace; letter-spacing:.18em; color:var(--verde); background:var(--sup); border:2px solid var(--borde); border-radius:12px; padding:12px 18px 12px 24px; margin:4px 0 22px; }
+  .btn { display:block; width:100%; background:var(--amarillo); color:#1a1a1a; font-weight:800; font-size:1.05rem; text-decoration:none; padding:15px 20px; border-radius:12px; margin-bottom:12px; border:0; cursor:pointer; }
+  .btn.sec { background:transparent; color:var(--celeste); border:1.5px solid var(--borde); }
+  .paso { font-size:.92rem; color:var(--suave); background:var(--sup); border:1px solid var(--borde); border-radius:12px; padding:14px; margin-top:10px; text-align:left; }
+  .paso b { color:var(--texto); }
+  .pie { margin-top:22px; font-size:.8rem; color:var(--suave); }
+  .pie a { color:var(--celeste); }
+  .oculto { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <div class="marca"><b>BRIGADA PÍXEL</b> · MULTIJUGADOR</div>
+  <h1 id="titulo">¡Sumate a mi brigada!</h1>
+  <p id="texto">Jugamos juntos, cada uno en su celular. Tocá el botón para entrar a mi sala.</p>
+  <div id="cajaCodigo"><div class="codigo" id="codigo">------</div></div>
+  <a class="btn" id="abrir" href="#">ENTRAR A LA SALA</a>
+  <a class="btn sec" id="bajar" href="https://play.google.com/store/apps/details?id=ar.vinkko.brigadapixel">BAJAR EL JUEGO GRATIS</a>
+  <div class="paso" id="ayuda">Si el juego no se abre solo: abrilo, tocá <b>MULTIJUGADOR → UNIRME</b> y escribí el código de arriba.</div>
+  <div class="pie">Un juego de <a href="https://vinkko.com.ar/brigada-pixel/">Vinkko</a> · gratis en Google Play</div>
+</main>
+<script>
+(function () {
+  var PKG = 'ar.vinkko.brigadapixel';
+  var q = new URLSearchParams(location.search);
+  var sala = (q.get('sala') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+  var valido = sala.length === 6;
+  // Google Play le pasa "sala=CÓDIGO" al juego la primera vez que se abre (Install Referrer)
+  var play = 'https://play.google.com/store/apps/details?id=' + PKG + (valido ? '&referrer=' + encodeURIComponent('sala=' + sala) : '');
+  var android = /Android/i.test(navigator.userAgent);
+  // Textos en el idioma del celular (español por defecto)
+  var L = (navigator.language || 'es').slice(0, 2);
+  var T = {
+    en: ['Join my brigade!', "Let's play together, each on our own phone. Tap the button to join my room.", 'JOIN THE ROOM', 'GET THE GAME FREE', 'If the game does not open by itself: open it, tap <b>MULTIPLAYER → JOIN</b> and type the code above.'],
+    pt: ['Entra na minha brigada!', 'Vamos jogar juntos, cada um no seu celular. Toque no botão para entrar na minha sala.', 'ENTRAR NA SALA', 'BAIXAR O JOGO GRÁTIS', 'Se o jogo não abrir sozinho: abra, toque em <b>MULTIJOGADOR → ENTRAR</b> e digite o código acima.']
+  };
+  if (T[L]) {
+    document.getElementById('titulo').textContent = T[L][0];
+    document.getElementById('texto').textContent = T[L][1];
+    document.getElementById('abrir').textContent = T[L][2];
+    document.getElementById('bajar').textContent = T[L][3];
+    document.getElementById('ayuda').innerHTML = T[L][4];
+    document.documentElement.lang = L;
+  }
+  document.getElementById('bajar').href = play;
+  if (!valido) {
+    document.getElementById('cajaCodigo').classList.add('oculto');
+    document.getElementById('abrir').classList.add('oculto');
+    document.getElementById('ayuda').classList.add('oculto');
+    return;
+  }
+  document.getElementById('codigo').textContent = sala;
+  // En Android: abre el juego en la sala; si no está instalado, Chrome va a Google Play con el código
+  var intent = 'intent://jugar?sala=' + sala + '#Intent;scheme=brigadapixel;package=' + PKG +
+    ';S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
+  var abrir = document.getElementById('abrir');
+  abrir.href = android ? intent : play;
+  if (android) setTimeout(function () { location.href = intent; }, 400);
+})();
+</script>
+</body>
+</html>
