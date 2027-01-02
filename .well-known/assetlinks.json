@@ -1,0 +1,11 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "ar.vinkko.brigadapixel",
+      "sha256_cert_fingerprints":
+        ["92:8E:C5:35:C0:72:92:CA:F8:D8:4A:2C:4F:5F:6F:9F:A4:CF:E1:2F:A1:17:69:80:EB:73:3B:46:A6:9C:16:B3"]
+    }
+  }
+]
